@@ -1,3 +1,37 @@
+# Twitter data analysis
+
+The offline demo loads synthetic tweets into SQLite and generates a standalone HTML dashboard with
+sentiment counts, topic counts, and the evidence for each row. It requires Python 3.12 and uv.
+
+```powershell
+uv sync --frozen --python 3.12
+uv run --frozen python -m unittest discover -v
+uv run --frozen tweet-analysis data/synthetic.jsonl
+uv run --frozen tweet-analysis data/synthetic.jsonl
+```
+
+Open `build/tweet-report.html`. Both runs process five synthetic English-language IDs and the
+database still contains five rows after the rerun. One French example is skipped. Use
+`--database` and `--report` to change output paths.
+
+Input is UTF-8 JSON Lines with `id_str` (or integer `id`), `full_text` (or `text`), and
+`lang`. The loader strips URLs and mentions before scoring English text. It records TextBlob
+polarity, evidence words for keyword-based topic assignment, and an analysis version. Topic
+ties break alphabetically. Records without a keyword match fall into `other`. These are
+transparent demo rules. Sentiment can miss sarcasm and context, and the topic taxonomy
+is intentionally small.
+
+SQLite keeps one row per ID and updates it when a later accepted record uses the same ID.
+The final occurrence wins within a batch. An invalid input line rolls back the whole batch.
+Use a fresh database if you want the report scoped to one input file.
+
+The credential-bearing legacy MySQL loader was removed at `db/add_data.py` (historical
+line 18). If that account is still enabled, rotate the database password and check for reuse.
+The sample workflow opens only a local SQLite file. The historical notebooks, analysis
+outputs, and compatibility imports are retained below.
+
+---
+
 # Twitter-Data-Analysis
 
 ###### Objectives

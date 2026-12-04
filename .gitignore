@@ -1,7 +1,14 @@
 __pycache__/
-data/
+/data/*
 venv/
 .idea/
 topic_modeling.ipynb
 twitter_logo.png
 topic_modeling.ipynb
+
+.venv/
+build/
+.env
+*.sqlite
+
+!data/synthetic.jsonl
