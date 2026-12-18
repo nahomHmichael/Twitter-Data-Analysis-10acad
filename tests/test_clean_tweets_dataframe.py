@@ -36,14 +36,14 @@ class TestTweetDfClean(unittest.TestCase):
     def test_convert_to_datetime(self):
         df = Clean_Tweets(self.df).convert_to_datetime(self.df)
         print('working')
-        # assert type(df['created_at'][0]) is to_datetime()
-        assert type(df['created_at'][0]) is Timestamp
+        # assert type(df['created_at'].iloc[0]) is to_datetime()
+        assert type(df['created_at'].iloc[0]) is Timestamp
 
     def test_convert_to_numbers(self):
         df = Clean_Tweets(self.df).convert_to_numbers(self.df)
 
-        assert type(df['polarity'][0]) is numpy.float64 and type(
-            df['retweet_count'][0]) is numpy.int64 and type(df['favorite_count'][0]) is numpy.int64
+        assert type(df['polarity'].iloc[0]) is numpy.float64 and type(
+            df['retweet_count'].iloc[0]) is numpy.int64 and type(df['favorite_count'].iloc[0]) is numpy.int64
 
     def test_remove_non_english_tweets(self):
         df = Clean_Tweets(self.df).remove_non_english_tweets(self.df)
