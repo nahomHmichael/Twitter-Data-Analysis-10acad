@@ -10,6 +10,8 @@ uv run --frozen tweet-analysis data/synthetic.jsonl
 uv run --frozen tweet-analysis data/synthetic.jsonl
 ```
 
+![Five synthetic records grouped by sentiment and topic](images/replay.png)
+
 Open `build/tweet-report.html`. Both runs process five synthetic English-language IDs and the
 database still contains five rows after the rerun. One French example is skipped. Use
 `--database` and `--report` to change output paths.

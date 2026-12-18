@@ -121,7 +121,9 @@ def render(connection: sqlite3.Connection) -> str:
 
     def counts(counter):
         return "".join(
-            f"<li>{html.escape(label)}: {count}</li>"
+            f"<li><span>{html.escape(label)}</span>"
+            f"<i aria-hidden='true'><b style='width:{100 * count / len(rows):.3f}%'></b></i>"
+            f"<strong>{count}</strong></li>"
             for label, count in sorted(counter.items())
         )
 
@@ -146,12 +148,31 @@ def render(connection: sqlite3.Connection) -> str:
         "<!doctype html><html lang='en'><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
         "<title>Tweet analysis report</title>"
-        "<style>body{font:16px system-ui;margin:2rem auto;max-width:72rem;padding:0 1rem;color:#182334}"
-        "table{border-collapse:collapse;text-align:left}td,th{padding:.65rem;border-bottom:1px solid #ccd5de}"
-        "th{background:#edf4fa}section{overflow-x:auto}</style>"
+        """<style>
+        body{font:16px/1.5 system-ui;margin:3rem auto;max-width:74rem;padding:0 5vw;color:#162f36;background:#f9f9f5}
+        h1{font:normal clamp(2.2rem,5vw,4.5rem)/1 Georgia;letter-spacing:-.04em;margin:0}
+        h2{font-size:1.15rem;margin:1.4rem 0 1rem}
+        p{color:#536668;margin:.8rem 0 2rem}
+        main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 4rem}
+        main,section{border-block:1px solid #9aabaa}
+        ul{padding:0;margin:0 0 2rem}
+        li{display:grid;grid-template-columns:6rem 1fr 2rem;align-items:center;margin:.7rem 0;text-transform:capitalize}
+        i,b{display:block;height:.75rem;background:#e4eae7}
+        b{background:#167569}
+        article+article b{background:#496593}
+        strong{text-align:right;font-variant-numeric:tabular-nums}
+        table{font-size:.9rem;border-collapse:collapse;text-align:left;width:100%;min-width:58rem}
+        td,th{padding:.9rem;border-bottom:1px solid #d4ddda}
+        td:first-child,td:last-child{font:13px monospace}
+        td:first-child{white-space:nowrap}
+        td:last-child{max-width:12rem}
+        td{overflow-wrap:anywhere}
+        th{background:#e4eae7}
+        section{overflow:auto}tbody tr:hover{background:#eef2ef}
+        </style>"""
         f"<h1>Tweet analysis report</h1><p>{len(rows)} analyzed English-language records</p>"
-        f"<h2>Sentiment</h2><ul>{counts(sentiments)}</ul><h2>Topics</h2><ul>{counts(topics)}</ul>"
-        "<h2>Record evidence</h2><section><table><thead><tr><th>ID</th><th>Sentiment</th>"
+        f"<main><article><h2>Sentiment</h2><ul>{counts(sentiments)}</ul></article><article><h2>Topics</h2><ul>{counts(topics)}</ul></article></main>"
+        "<h2>Record evidence</h2><section tabindex='0' aria-label='Record evidence'><table><thead><tr><th>ID</th><th>Sentiment</th>"
         "<th>Polarity</th><th>Topic</th><th>Matched words</th><th>Clean text</th><th>Version</th>"
         "</tr></thead><tbody>"
         + "".join(map(details, rows))
